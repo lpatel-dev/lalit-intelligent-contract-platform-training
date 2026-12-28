@@ -9,7 +9,7 @@ def test_generate_contract_replaces_party_names():
     """
 
     result = generate_contract(
-        template=template, party_a="ABC", party_b="XYZ"
+        template=template, party_a="ABC Technologies", party_b="XYZ Solutions"
     )
 
     assert "ABC Technologies" in result
