@@ -1,11 +1,7 @@
 from pathlib import Path
 
 
-def generate_contract(
-    template: str,
-    party_a: str,
-    party_b: str
-) -> str:
+def generate_contract(template: str, party_a: str, party_b: str) -> str:
     """
     Replace party placeholders in an NDA template.
     """
@@ -29,9 +25,7 @@ def main() -> None:
     template = template_path.read_text(encoding="utf-8")
 
     contract = generate_contract(
-        template=template,
-        party_a="ABC Technologies",
-        party_b="XYZ Solutions"
+        template=template, party_a="ABC Technologies", party_b="XYZ Solutions"
     )
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
