@@ -9,9 +9,7 @@ def test_generate_contract_replaces_party_names():
     """
 
     result = generate_contract(
-        template=template,
-        party_a="ABC Technologies",
-        party_b="XYZ Solutions"
+        template=template, party_a="ABC Technologies", party_b="XYZ Solutions"
     )
 
     assert "ABC Technologies" in result
@@ -24,19 +22,11 @@ def test_generate_contract_rejects_empty_party_a():
     template = "Agreement between {{PARTY_A}} and {{PARTY_B}}."
 
     with pytest.raises(ValueError):
-        generate_contract(
-            template=template,
-            party_a="",
-            party_b="XYZ Solutions"
-        )
+        generate_contract(template=template, party_a="", party_b="XYZ Solutions")
 
 
 def test_generate_contract_rejects_empty_party_b():
     template = "Agreement between {{PARTY_A}} and {{PARTY_B}}."
 
     with pytest.raises(ValueError):
-        generate_contract(
-            template=template,
-            party_a="ABC Technologies",
-            party_b="   "
-        )
+        generate_contract(template=template, party_a="ABC Technologies", party_b="   ")
