@@ -21,3 +21,6 @@ htmlcov/
 # Generated files
 *.log
 .DS_Store
+
+# Generated contract files
+data/generated/
